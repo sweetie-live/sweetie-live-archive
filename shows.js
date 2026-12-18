@@ -38,6 +38,22 @@ const SHOWS = [
     floor: "B1F"
   },
   {
+    date: "2026-12-19",
+    open: "12:00",
+    start: "",
+    venue: "うめしばクロス",
+    title: "うめしばクロス　クリスマスマーケット",
+    price: "0円",
+    onsale: "",
+    end: "21:00",
+    act: "14:30",
+    setup: "アコースティック",
+    posted: "https://x.com/sweetie_genki/status/2131608427189415984?a=QOZGW70Pl9HKHOng9QY&s=46",
+    flyer: "flyers/2026-12-19.jpeg",
+    mapurl: "https://maps.app.goo.gl/uSt7EmZTS4dd2st56?g_st=ic",
+    address: "〒530-0012 大阪府大阪市北区芝田２丁目"
+  },
+  {
     date: "2026-10-12",
     open: "16:30",
     start: "17:00",
