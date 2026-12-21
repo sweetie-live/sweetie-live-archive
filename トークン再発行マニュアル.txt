@@ -1,0 +1,97 @@
+スウィーティ ライブアーカイブ GitHubトークン再発行マニュアル
+
+入力フォーム(admin系の3ページ)で「GitHubに保存」が失敗するようになったら、
+トークンの期限切れが原因の可能性が高い。以下の手順で作り直す。
+有効期限は組織の上限で最長366日なので、1年に1回は作り直しが必要。
+
+
+■ 1. トークン作成画面を開く
+
+  Chromeで以下を開く(GitHubにログインした状態で)
+  https://github.com/settings/personal-access-tokens/new?name=sweetie-live-archive&target_name=sweetie-live&contents=write
+
+  ※ 名前・Resource owner・権限が自動で入らなかった場合は、下の手順2で手動で選ぶ
+  ※ 普通にたどる場合:
+     右上アイコン → Settings → Developer settings
+     → Personal access tokens → Fine-grained tokens → Generate new token
+
+
+■ 2. 各項目を設定する
+
+  Token name
+    sweetie-live-archive(わかれば何でもいい。空欄だとエラーになる)
+
+  Description
+    空欄でいい
+
+  Resource owner
+    sweetie-live
+    ※ 個人アカウント(eitoxuxuxun50)を選ぶと使えないトークンになるので注意
+    ※ 選択肢に sweetie-live が出ないときは「困ったとき」の(1)を見る
+
+  Expiration
+    366 days(選べる中で最長。組織の上限)
+
+  Repository access
+    「Only select repositories」を選ぶ
+    → Select repositories から sweetie-live/sweetie-live-archive を追加
+
+  Permissions(Repositories タブ)
+    Add permissions → Contents を追加 → Access を「Read and write」にする
+    Metadata は自動で Read-only が付くので触らない
+
+  正しく設定できていれば、Repositories の数字は 2(Contents と Metadata)になる
+
+
+■ 3. トークンを発行してコピーする
+
+  一番下の「Generate token」を押す
+  → github_pat_ で始まる文字列が表示されるのでコピーする
+
+  ※ この文字列は一度しか表示されない。ページを閉じる前に次の手順まで済ませる
+  ※ LINEやメール、チャットなどに貼らない
+
+
+■ 4. 入力フォームに設定する
+
+  以下のどれか1つを開く(どれで設定しても3つとも反映される)
+    https://sweetie-live.github.io/sweetie-live-archive/admin.html
+    https://sweetie-live.github.io/sweetie-live-archive/shows-admin.html
+    https://sweetie-live.github.io/sweetie-live-archive/songs-admin.html
+
+  「GitHub連携設定(初回のみ)」を開いて、次のように入れる
+    ユーザー名               sweetie-live
+    リポジトリ名             sweetie-live-archive
+    ブランチ                 main(空欄でも main になる)
+    Personal Access Token    手順3でコピーした文字列
+
+  「設定を保存」を押す
+
+
+■ 5. 動作確認
+
+  何か1件入力して「GitHubに保存」を押し、エラーが出なければ完了。
+  数分後に公開ページに反映される。
+    https://sweetie-live.github.io/sweetie-live-archive/
+
+
+■ 困ったとき
+
+  (1) Resource owner に sweetie-live が出てこない
+      組織で Fine-grained token が許可されていない。
+      https://github.com/organizations/sweetie-live/settings/personal-access-tokens
+      で許可してから、手順1からやり直す。
+
+  (2) 発行したのに保存が失敗する(承認待ち)
+      組織が承認制だと、トークンが pending のまま使えない。
+      組織の Settings → Personal access tokens → Pending requests で承認する。
+
+  (3) 別のPC・別のブラウザで保存できない
+      設定はブラウザごとに保存される(localStorage)。
+      その端末でも手順4をやり直す。
+      トークンは再表示できないので、新しく発行するか、元の端末から使う。
+      共用PCでは設定しないこと。
+
+  (4) 古いトークンの後始末
+      https://github.com/settings/personal-access-tokens
+      で期限切れ・不要になったものを Delete しておく。
