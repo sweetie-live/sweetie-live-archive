@@ -4,6 +4,16 @@
    ============================================================ */
 const VIDEOS = [
   {
+    id: "Npa5sShGQck",
+    date: "2026-10-12",
+    title: "堺FANDANGO 7周年記念",
+    tour: "",
+    venue: "堺FANDANGO",
+    setlist: ["スジャータ", "だからずっとドキドキワクワク", "恋バナ", "スピリチュアルにおねがい", "いい夢みてね", "なみだなみだだよ", "スジャータ"],
+    tweet: "https://x.com/sweetie_genki/status/2099354888857846028?s=46",
+    flyer: "flyers/2026-10-12.jpg"
+  },
+  {
     id: "tM-pX15dV0o",
     date: "2026-10-08",
     title: "ぷかぷかプール",
