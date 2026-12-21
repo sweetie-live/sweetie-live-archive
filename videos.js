@@ -4,6 +4,16 @@
    ============================================================ */
 const VIDEOS = [
   {
+    id: "hNRQLZyJ_VI",
+    date: "2026-12-19",
+    title: "うめしばクロス　クリスマスマーケット",
+    tour: "",
+    venue: "うめしばクロス",
+    setlist: ["スジャータ", "スピリチュアルにおねがい", "恋バナ", "いい夢みてね", "眠れない夜ばっか"],
+    tweet: "https://x.com/sweetie_genki/status/2131608427189415984?s=46",
+    flyer: "flyers/2026-12-19.jpg"
+  },
+  {
     id: "zeGvgzBIt3I",
     date: "2026-12-08",
     title: "Space Oddity",
