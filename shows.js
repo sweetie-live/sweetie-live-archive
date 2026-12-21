@@ -72,6 +72,23 @@ const SHOWS = [
     address: "〒530-0012 大阪府大阪市北区芝田２丁目"
   },
   {
+    date: "2026-12-08",
+    open: "18:30",
+    start: "19:00",
+    venue: "梅田ODYSSEY",
+    title: "Space Oddity",
+    price: "dv￥2,800/door￥3,300 (D代別￥700)",
+    onsale: "",
+    act: "21:05",
+    setup: "バンドセット",
+    posted: "https://x.com/umeda_odyssey/status/2130137296158839031?a=6ZztxKWebqkUmV0_B-Q&s=46",
+    flyer: "flyers/2026-12-08.jpeg",
+    mapurl: "https://maps.app.goo.gl/d73oijGVuyRmHcgQ6?g_st=ic",
+    address: "〒530-0057 大阪府大阪市北区曾根崎２丁目１−１２ ラ オカシオン",
+    floor: "B1F",
+    note: "▼ACT▼\nでっかい音のスウィーティ@sweetie_genki  トイメゾン @toy_maison  ひぐ (Chao’s Mall) @HiguChaosMall  Delirious Dragon of the Dregs"
+  },
+  {
     date: "2026-10-12",
     open: "16:30",
     start: "17:00",
