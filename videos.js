@@ -4,6 +4,16 @@
    ============================================================ */
 const VIDEOS = [
   {
+    id: "zeGvgzBIt3I",
+    date: "2026-12-08",
+    title: "Space Oddity",
+    tour: "",
+    venue: "梅田ODYSSEY",
+    setlist: ["スジャータ", "スピリチュアルにおねがい", "恋バナ", "眠れない夜ばっか", "いい夢みてね", "だからずっとドキドキワクワク", "なみだなみだだよ", "スジャータ"],
+    tweet: "https://x.com/umeda_odyssey/status/2130137296158839031?s=46",
+    flyer: "flyers/2026-12-08.jpg"
+  },
+  {
     id: "Npa5sShGQck",
     date: "2026-10-12",
     title: "堺FANDANGO 7周年記念",
