@@ -4,14 +4,14 @@
    ============================================================ */
 const VIDEOS = [
   {
-    id: "V1yQQn88NaA",
-    date: "2026-09-04",
-    title: "ODYSSEY 1歳お誕生日会",
-    tour: "",
-    venue: "梅田LIVE SPACE ODYSSEY",
-    setlist: ["スジャータ", "せぴあがふえてく", "いい夢みてね"],
-    tweet: "https://x.com/umeda_odyssey/status/2090997391130300850?s=46",
-    flyer: "flyers/2026-09-04.jpg"
+    id: "-A5-RTr7QMU",
+    date: "2026-09-20",
+    title: "風立つ、かもめ、あさひの献立2026",
+    tour: "風立つ、かもめ、あさひの献立2026",
+    venue: "",
+    setlist: ["スジャータ", "恋バナ", "スピリチュアルにおねがい", "だからずっとドキドキワクワク", "いい夢みてね", "なみだなみだだよ"],
+    tweet: "https://x.com/kondate_fes/status/2079159817311314415?s=46",
+    flyer: "flyers/2026-09-20.jpg"
   },
   {
     id: "bUhmeWKAhBw",
