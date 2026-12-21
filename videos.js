@@ -4,6 +4,16 @@
    ============================================================ */
 const VIDEOS = [
   {
+    id: "V1yQQn88NaA",
+    date: "2026-09-04",
+    title: "ODYSSEY 1歳お誕生日会",
+    tour: "",
+    venue: "梅田LIVE SPACE ODYSSEY",
+    setlist: ["スジャータ", "せぴあがふえてく", "いい夢みてね"],
+    tweet: "https://x.com/umeda_odyssey/status/2090997391130300850?s=46",
+    flyer: "flyers/2026-09-04.jpg"
+  },
+  {
     id: "bUhmeWKAhBw",
     date: "2026-08-22",
     title: "箕面の森の音楽会",
