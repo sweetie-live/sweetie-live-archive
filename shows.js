@@ -20,6 +20,24 @@ const SHOWS = [
     address: "大阪府大阪市浪速区日本橋４丁目１４−３"
   },
   {
+    date: "2027-01-10",
+    open: "17:00",
+    start: "17:30",
+    venue: "難波mele",
+    title: "うめ桃お誕生日会2027",
+    price: "前売¥2500/当日¥3000+1D",
+    onsale: "2026-12-08",
+    act: "19:00",
+    setup: "かけおちごっこ",
+    posted: "https://x.com/kakeochigokko/status/2130240986756616580?a=9zigfcSitu_7gcsyt74&s=46",
+    ticket: "https://tiget.net/events/545566",
+    flyer: "flyers/2027-01-10.jpeg",
+    mapurl: "https://maps.app.goo.gl/48fkmitSbyqsLH6j6?g_st=ic",
+    address: "〒556-0016 大阪府大阪市浪速区元町１丁目２−２ 井上難波ビル",
+    floor: "B1F",
+    note: "-出演者-\nとんでもはっぷん！\nスワンスワンズ\nかけおちごっこ\n毛並みん\n惑星通信社\nウルトラめっちゃ凄く良いグループ\nぴのん(コラボ)"
+  },
+  {
     date: "2026-12-27",
     open: "15:00",
     start: "15:30",
