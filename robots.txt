@@ -2,3 +2,4 @@ User-agent: *
 Disallow: /admin.html
 Disallow: /songs-admin.html
 Disallow: /shows-admin.html
+Disallow: /mc-admin.html

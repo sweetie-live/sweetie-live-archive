@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>MCデータ入力</title>
+<style>
+:root{
+  --bg:#14121a;--raise:#1d1a26;--line:#332e42;
+  --amber:#f0a03c;--ink:#e8e4da;--sub:#9a94a8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",sans-serif;line-height:1.7;padding:32px 16px;max-width:680px;margin:0 auto}
+h1{font-size:1.2rem;letter-spacing:.1em;margin-bottom:4px}
+h2{font-size:.95rem;letter-spacing:.1em;margin:28px 0 4px;color:var(--amber)}
+p.note{color:var(--sub);font-size:.8rem;margin-bottom:24px}
+label{display:block;font-size:.8rem;color:var(--sub);margin:14px 0 4px;letter-spacing:.05em}
+select,input,textarea{
+  width:100%;background:var(--raise);border:1px solid var(--line);color:var(--ink);
+  font-family:inherit;font-size:.95rem;padding:10px 12px;border-radius:4px;
+}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--amber);outline-offset:1px}
+textarea{min-height:90px;resize:vertical}
+.hint{font-size:.72rem;color:var(--sub);margin-top:2px}
+.row{display:flex;gap:12px}
+.row>div{flex:1}
+button{
+  margin-top:20px;background:var(--amber);color:#14121a;border:0;border-radius:4px;
+  font-family:inherit;font-weight:700;font-size:.95rem;padding:12px 24px;cursor:pointer;
+}
+button.copy{background:transparent;color:var(--amber);border:1px solid var(--amber)}
+button.danger{background:transparent;color:#ff6b6b;border:1px solid #7a3232}
+button.small{margin-top:0;padding:4px 10px;font-size:.75rem;font-weight:500}
+.item{border:1px solid var(--line);border-radius:6px;padding:4px 14px 14px;margin-top:14px;background:rgba(255,255,255,.015)}
+.item-head{display:flex;align-items:center;gap:8px;margin-top:10px}
+.item-head b{font-size:.85rem;letter-spacing:.08em;margin-right:auto}
+pre{
+  margin-top:16px;background:var(--raise);border:1px solid var(--line);border-radius:4px;
+  padding:16px;font-size:.8rem;overflow-x:auto;white-space:pre-wrap;word-break:break-all;
+}
+#msg{color:var(--amber);font-size:.8rem;margin-left:12px}
+</style>
+</head>
+<body>
+<div id="gate" style="position:fixed;inset:0;background:var(--bg);z-index:200;display:grid;place-items:center;padding:24px">
+  <div style="width:100%;max-width:320px">
+    <label for="pw">パスワード</label>
+    <input id="pw" type="password" autocomplete="off">
+    <button id="pwbtn" style="width:100%">入る</button>
+    <p id="pwmsg" class="hint" style="margin-top:8px"></p>
+  </div>
+</div>
+
+<h1>MCデータ入力</h1>
+<p class="note">ライブを選ぶ→MCを入力→GitHubに保存。mc.js を丸ごと更新する</p>
+
+<label for="entry">ライブ</label>
+<select id="entry"></select>
+<p class="hint">「映像から追加」を選ぶと日付・タイトル・会場・動画IDとセトリが読み込まれる</p>
+
+<div class="row">
+  <div>
+    <label for="date">日付</label>
+    <input id="date" type="date">
+  </div>
+  <div>
+    <label for="video">YouTube動画ID(任意)</label>
+    <input id="video" placeholder="bUhmeWKAhBw">
+  </div>
+</div>
+<label for="title">ライブタイトル</label>
+<input id="title">
+<label for="venue">会場</label>
+<input id="venue">
+
+<h2>MC</h2>
+<p class="hint">上から演奏順。「どこで」はセトリの曲名から選べる(手入力も可)</p>
+<div id="items"></div>
+<button id="add" class="copy small" style="margin-top:14px">＋ MCを追加</button>
+
+<datalist id="songs"></datalist>
+<datalist id="taglist"></datalist>
+
+<div>
+  <button id="gen">生成</button>
+  <button id="save" class="copy">GitHubに保存</button>
+  <button id="del" class="danger" hidden>このライブのMCを全部削除</button>
+  <button id="copy" class="copy" hidden>コピー</button><span id="msg"></span>
+</div>
+<pre id="out" hidden></pre>
+
+<details id="ghset" style="margin-top:28px">
+  <summary style="cursor:pointer;color:var(--sub);font-size:.8rem">GitHub連携設定(初回のみ)</summary>
+  <label for="gh_owner">ユーザー名</label><input id="gh_owner">
+  <label for="gh_repo">リポジトリ名</label><input id="gh_repo">
+  <label for="gh_branch">ブランチ</label><input id="gh_branch" placeholder="main">
+  <label for="gh_token">Personal Access Token</label><input id="gh_token" type="password">
+  <p class="hint">他の入力フォームと同じ設定が共有される。どれかで保存すれば全部で使える</p>
+  <button id="ghsave" class="copy">設定を保存</button>
+</details>
+
+<script>
+/* mc.js と videos.js をキャッシュ無効で読み込む */
+document.write('<scr'+'ipt src="mc.js?v='+Date.now()+'"></scr'+'ipt>');
+document.write('<scr'+'ipt src="videos.js?v='+Date.now()+'"></scr'+'ipt>');
+</script>
+<script>
+const $ = id => document.getElementById(id);
+
+/* ---------- パスワードゲート(admin.htmlと共通) ---------- */
+const PW_HASH = "96d28bd0c687c2d8295bf0463112eb1b0ba703dc4d13fa2b85890e3b10093ffa";
+async function sha256(s){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+async function tryUnlock(pw){
+  if(await sha256(pw) === PW_HASH){
+    sessionStorage.setItem("unlocked","1");
+    $("gate").remove();
+    return true;
+  }
+  return false;
+}
+if(sessionStorage.getItem("unlocked")==="1"){
+  $("gate").remove();
+}else{
+  $("pwbtn").addEventListener("click", async ()=>{
+    if(!await tryUnlock($("pw").value)) $("pwmsg").textContent = "違う";
+  });
+  $("pw").addEventListener("keydown", async e=>{
+    if(e.key==="Enter" && !await tryUnlock($("pw").value)) $("pwmsg").textContent = "違う";
+  });
+}
+
+const DATA = (typeof MCS !== "undefined") ? MCS.slice() : [];
+const VIDS = (typeof VIDEOS !== "undefined") ? VIDEOS : [];
+const byDate = (a,b)=>(b.date||"").localeCompare(a.date||"");
+DATA.sort(byDate);
+
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function j(s){ return JSON.stringify(s); }
+
+/* 既存タグを候補に */
+function refreshTagList(){
+  const tags=new Set();
+  DATA.forEach(l=>(l.items||[]).forEach(m=>(m.tags||[]).forEach(t=>tags.add(t))));
+  ["告知","グッズ","メンバー","お客さん","曲紹介","裏話","ハプニング","誕生日"].forEach(t=>tags.add(t));
+  $("taglist").innerHTML=[...tags].map(t=>`<option value="${esc(t)}">`).join("");
+}
+
+/* ---------- ライブ選択プルダウン ---------- */
+function hasMC(v){ return DATA.some(l=>(l.video && l.video===v.id) || (l.date===v.date && l.title===v.title)); }
+function buildEntrySelect(){
+  const sel=$("entry");
+  sel.innerHTML=`<option value="new">新規(映像なし・手入力)</option>`;
+  if(DATA.length){
+    sel.insertAdjacentHTML("beforeend",`<optgroup label="MC登録済み">${
+      DATA.map((l,i)=>`<option value="mc:${i}">${esc(l.date)} ${esc(l.title)}(${(l.items||[]).length}本)</option>`).join("")
+    }</optgroup>`);
+  }
+  const rest=VIDS.filter(v=>!hasMC(v));
+  if(rest.length){
+    sel.insertAdjacentHTML("beforeend",`<optgroup label="映像から追加">${
+      rest.map(v=>`<option value="vid:${esc(v.id)}">${esc(v.date)} ${esc(v.title)}</option>`).join("")
+    }</optgroup>`);
+  }
+}
+
+function setSongs(list){
+  const base=["開演前","アンコール前","アンコール","終演後"];
+  $("songs").innerHTML=[...(list||[]).map(s=>s+"のあと"),...base].map(s=>`<option value="${esc(s)}">`).join("");
+}
+
+/* ---------- MC項目エディタ ---------- */
+function itemHTML(m={}, n){
+  return `
+  <div class="item">
+    <div class="item-head">
+      <b>MC ${n}</b>
+      <button class="copy small up" title="上へ">↑</button>
+      <button class="copy small down" title="下へ">↓</button>
+      <button class="danger small rm">削除</button>
+    </div>
+    <div class="row">
+      <div><label>どこで</label><input class="f-after" list="songs" value="${esc(m.after)}" placeholder="恋バナのあと"></div>
+      <div style="flex:0 0 7.5em"><label>動画の位置</label><input class="f-time" value="${esc(m.time)}" placeholder="12:34"></div>
+    </div>
+    <label>話題(見出し)</label><input class="f-topic" value="${esc(m.topic)}" placeholder="新曲の話">
+    <label>内容</label><textarea class="f-text" placeholder="話した内容のメモ">${esc(m.text)}</textarea>
+    <label>タグ(カンマ区切り)</label><input class="f-tags" list="taglist" value="${esc((m.tags||[]).join(", "))}" placeholder="告知, 裏話">
+  </div>`;
+}
+function readItems(){
+  return [...document.querySelectorAll("#items .item")].map(el=>{
+    const g=c=>el.querySelector(c).value.trim();
+    return {
+      after:g(".f-after"), time:g(".f-time"), topic:g(".f-topic"), text:el.querySelector(".f-text").value.trim(),
+      tags:g(".f-tags").split(/[,、，]/).map(t=>t.trim().replace(/^#/,"")).filter(Boolean)
+    };
+  }).filter(m=>m.topic||m.text);
+}
+function renderItems(items){
+  $("items").innerHTML=(items.length?items:[{}]).map((m,i)=>itemHTML(m,i+1)).join("");
+}
+$("items").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  const cur=[...document.querySelectorAll("#items .item")].map(el=>({
+    after:el.querySelector(".f-after").value, time:el.querySelector(".f-time").value,
+    topic:el.querySelector(".f-topic").value, text:el.querySelector(".f-text").value,
+    tags:el.querySelector(".f-tags").value.split(/[,、，]/).map(t=>t.trim()).filter(Boolean)
+  }));
+  const i=[...document.querySelectorAll("#items .item")].indexOf(b.closest(".item"));
+  if(b.classList.contains("rm")) cur.splice(i,1);
+  else if(b.classList.contains("up") && i>0) [cur[i-1],cur[i]]=[cur[i],cur[i-1]];
+  else if(b.classList.contains("down") && i<cur.length-1) [cur[i+1],cur[i]]=[cur[i],cur[i+1]];
+  else return;
+  renderItems(cur);
+});
+$("add").addEventListener("click",()=>{
+  $("items").insertAdjacentHTML("beforeend",itemHTML({},document.querySelectorAll("#items .item").length+1));
+  const last=$("items").lastElementChild; last.querySelector(".f-after").focus();
+});
+
+function loadEntry(){
+  const v=$("entry").value;
+  let l={}, setlist=[];
+  if(v.startsWith("mc:")){
+    l=DATA[+v.slice(3)];
+    const vid=VIDS.find(x=>x.id===l.video) || VIDS.find(x=>x.date===l.date);
+    setlist=vid?vid.setlist:[];
+  }else if(v.startsWith("vid:")){
+    const vid=VIDS.find(x=>x.id===v.slice(4));
+    l={date:vid.date,title:vid.title,venue:vid.venue,video:vid.id,items:[]};
+    setlist=vid.setlist;
+  }
+  $("date").value=l.date||""; $("title").value=l.title||"";
+  $("venue").value=l.venue||""; $("video").value=l.video||"";
+  setSongs(setlist);
+  renderItems((l.items||[]).slice());
+  $("del").hidden=!v.startsWith("mc:");
+}
+$("entry").addEventListener("change",loadEntry);
+
+/* ---------- 出力 ---------- */
+const HEADER = `/* ============================================================
+   MCデータ:mc-admin.html で生成して丸ごと置き換える
+   date / title / venue / video / items[ after / time / topic / text / tags ]
+   video はYouTubeの動画ID(videos.js の id と同じ)。なければ空
+   time は動画内の位置("12:34" や "1:02:10")。なければ空
+   ============================================================ */`;
+
+function itemToText(m){
+  const f=[];
+  if(m.after) f.push(`after: ${j(m.after)}`);
+  if(m.time) f.push(`time: ${j(m.time)}`);
+  f.push(`topic: ${j(m.topic)}`);
+  if(m.text) f.push(`text: ${j(m.text)}`);
+  if(m.tags&&m.tags.length) f.push(`tags: ${j(m.tags)}`);
+  return `      { ${f.join(", ")} }`;
+}
+function entryToText(l){
+  return `  {
+    date: ${j(l.date)},
+    title: ${j(l.title)},
+    venue: ${j(l.venue)},
+    video: ${j(l.video||"")},
+    items: [
+${(l.items||[]).map(itemToText).join(",\n")}
+    ]
+  }`;
+}
+function serializeAll(){
+  return `${HEADER}\nconst MCS = [\n${DATA.map(entryToText).join(",\n")}\n];\n`;
+}
+/* フォーム内容をDATAに反映して全体を返す */
+function buildOutput(){
+  if(!$("title").value.trim()){ $("msg").textContent="ライブタイトルが未入力"; return null; }
+  const items=readItems();
+  if(!items.length){ $("msg").textContent="MCが1つも入力されていない(話題か内容が必要)"; return null; }
+  $("msg").textContent="";
+  const l={
+    date:$("date").value, title:$("title").value.trim(), venue:$("venue").value.trim(),
+    video:$("video").value.trim().replace(/^.*(?:youtu\.be\/|v=|\/live\/|\/shorts\/)([\w-]{11}).*$/,"$1"),
+    items
+  };
+  const v=$("entry").value;
+  let idx;
+  if(v.startsWith("mc:")){ idx=+v.slice(3); DATA[idx]=l; }
+  else { DATA.push(l); idx=DATA.length-1; }
+  const keep=DATA[idx];
+  DATA.sort(byDate);
+  return {out:serializeAll(), idx:DATA.indexOf(keep)};
+}
+/* 保存後、同じライブを選んだ状態で一覧を作り直す */
+function reselect(idx){
+  buildEntrySelect(); refreshTagList();
+  $("entry").value="mc:"+idx; $("del").hidden=false;
+}
+
+$("gen").addEventListener("click",()=>{
+  const r=buildOutput(); if(!r) return;
+  $("out").textContent=r.out; $("out").hidden=false; $("copy").hidden=false;
+  reselect(r.idx);
+  $("msg").textContent="mc.js の中身を丸ごとこれに置き換える";
+});
+$("copy").addEventListener("click",async ()=>{
+  await navigator.clipboard.writeText($("out").textContent);
+  $("msg").textContent="コピーした";
+});
+
+/* ---------- GitHub連携(admin.htmlと同じCONF_KEY) ---------- */
+const CONF_KEY="gh_conf";
+function loadConf(){ try{ return JSON.parse(localStorage.getItem(CONF_KEY))||{}; }catch{ return {}; } }
+(function(){
+  const c=loadConf();
+  if(c.owner)$("gh_owner").value=c.owner;
+  if(c.repo)$("gh_repo").value=c.repo;
+  if(c.branch)$("gh_branch").value=c.branch;
+  if(c.token)$("gh_token").value=c.token;
+})();
+$("ghsave").addEventListener("click",()=>{
+  localStorage.setItem(CONF_KEY, JSON.stringify({
+    owner:$("gh_owner").value.trim(),
+    repo:$("gh_repo").value.trim(),
+    branch:$("gh_branch").value.trim()||"main",
+    token:$("gh_token").value.trim()
+  }));
+  $("msg").textContent="設定を保存した";
+});
+async function ghPut(conf, path, base64Content, message){
+  const api=`https://api.github.com/repos/${conf.owner}/${conf.repo}/contents/${path}`;
+  const headers={"Authorization":`Bearer ${conf.token}`,"Accept":"application/vnd.github+json"};
+  let sha;
+  const r0=await fetch(`${api}?ref=${conf.branch}`,{headers,cache:"no-store"});
+  if(r0.ok) sha=(await r0.json()).sha;
+  const body={message, content:base64Content, branch:conf.branch};
+  if(sha) body.sha=sha;
+  const r=await fetch(api,{method:"PUT",headers,body:JSON.stringify(body)});
+  if(!r.ok) throw new Error(`${path}: ${r.status} ${(await r.json()).message||""}`);
+}
+function needConf(){
+  const conf=loadConf();
+  if(!conf.token||!conf.owner||!conf.repo){
+    $("msg").textContent="先に下のGitHub連携設定を保存する";
+    $("ghset").open=true; return null;
+  }
+  return conf;
+}
+const b64 = s => btoa(unescape(encodeURIComponent(s)));
+
+$("save").addEventListener("click",async ()=>{
+  const conf=needConf(); if(!conf) return;
+  const r=buildOutput(); if(!r) return;
+  $("out").textContent=r.out; $("out").hidden=false;
+  $("save").disabled=true;
+  try{
+    $("msg").textContent="mc.js を更新中…";
+    await ghPut(conf,"mc.js",b64(r.out),`update mc.js (${$("date").value} ${$("title").value.trim()})`);
+    reselect(r.idx);
+    $("msg").textContent="保存完了。数十秒でサイトに反映される";
+  }catch(e){
+    $("msg").textContent="エラー: "+e.message;
+  }finally{
+    $("save").disabled=false;
+  }
+});
+
+$("del").addEventListener("click",async ()=>{
+  const v=$("entry").value; if(!v.startsWith("mc:")) return;
+  const i=+v.slice(3);
+  if(!confirm(`「${DATA[i].date} ${DATA[i].title}」のMCを全部削除します。よろしいですか?`)) return;
+  const conf=needConf(); if(!conf) return;
+  const removed=DATA.splice(i,1)[0];
+  $("del").disabled=true; $("save").disabled=true;
+  try{
+    $("msg").textContent="mc.js を更新中…";
+    await ghPut(conf,"mc.js",b64(serializeAll()),`delete MC (${removed.date} ${removed.title})`);
+    buildEntrySelect(); refreshTagList(); $("entry").value="new"; loadEntry();
+    $("msg").textContent="削除しました。数十秒でサイトに反映される";
+  }catch(e){
+    DATA.splice(i,0,removed);
+    $("msg").textContent="エラー: "+e.message;
+  }finally{
+    $("del").disabled=false; $("save").disabled=false;
+  }
+});
+
+buildEntrySelect();
+refreshTagList();
+/* 初期表示:MC未登録の一番新しい映像があればそれを選ぶ */
+const firstVid=[...$("entry").options].find(o=>o.value.startsWith("vid:"));
+if(firstVid) $("entry").value=firstVid.value;
+loadEntry();
+</script>
+</body>
+</html>

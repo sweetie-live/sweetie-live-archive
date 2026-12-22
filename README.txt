@@ -13,6 +13,10 @@
   songs.js           楽曲データ
   songs-admin.html   楽曲入力フォーム
 
+  mc.html            MCデータベース
+  mc.js              MCデータ
+  mc-admin.html      MC入力フォーム
+
   icon.svg / icon-180.png   サイトアイコン
   robots.txt         admin系ページを検索除外
   flyers/            告知画像フォルダ
@@ -24,7 +28,8 @@
   /admin.html         ライブ映像
   /shows-admin.html   ライブ予定
   /songs-admin.html   楽曲
-  ※3つとも同じパスワード・同じGitHubトークン設定を共有
+  /mc-admin.html      MC
+  ※4つとも同じパスワード・同じGitHubトークン設定を共有
 
 ■ 更新方法
   各admin.htmlで入力 → GitHubに保存 で自動反映。
