@@ -72,6 +72,14 @@ main{max-width:820px;margin:0 auto;padding:20px 24px 60px;display:flex;flex-dire
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .tag{font-size:.7rem;color:var(--ink-sub);border:1px solid var(--line);border-radius:999px;padding:0 8px;cursor:pointer}
 .tag:hover{color:var(--amber)}
+.tr{margin-top:8px}
+.tr summary{cursor:pointer;font-size:.78rem;color:var(--ink-sub);letter-spacing:.05em}
+.tr summary:hover{color:var(--amber)}
+.tr ol{list-style:none;margin-top:8px;border-left:2px solid var(--line);padding-left:12px;display:flex;flex-direction:column;gap:6px}
+.tr li{display:grid;grid-template-columns:3.6em 1fr;gap:8px;font-size:.86rem;line-height:1.6}
+.tr .lt{font-family:var(--disp);font-size:.75rem;color:#ff8a8a;text-decoration:none;padding-top:2px}
+a.lt:hover{text-decoration:underline}
+span.lt{color:var(--ink-sub)}
 mark{background:transparent;color:var(--amber);font-weight:700}
 .empty{text-align:center;color:var(--ink-sub);padding:50px 0;font-size:.9rem}
 footer{text-align:center;color:var(--ink-sub);font-size:.75rem;padding:32px;letter-spacing:.1em}
@@ -96,7 +104,7 @@ footer{text-align:center;color:var(--ink-sub);font-size:.75rem;padding:32px;lett
 </header>
 
 <div class="controls">
-  <input id="q" type="search" placeholder="話題・内容・ライブ名で検索" aria-label="検索">
+  <input id="q" type="search" placeholder="話題・内容・セリフ・ライブ名で検索" aria-label="検索">
   <select id="year" aria-label="年で絞り込み"><option value="">全期間</option></select>
   <span id="count"></span>
 </div>
@@ -124,6 +132,8 @@ function hl(s,kw){
   while((j=low.indexOf(k,i))>=0){ out+=esc(s.slice(i,j))+"<mark>"+esc(s.slice(j,j+k.length))+"</mark>"; i=j+k.length; }
   return out+esc(s.slice(i));
 }
+/* YouTubeの該当秒へのリンク */
+function yt(id,t){ return `https://youtu.be/${encodeURIComponent(id)}?t=${Math.floor(secs(t))}`; }
 function fmtDate(d){ return d ? d.replace(/-/g,".") : "日付不明"; }
 /* "1:02:10" / "12:34" -> 秒 */
 function secs(t){
@@ -153,7 +163,7 @@ function render(){
     const liveHit = k && [l.title,l.venue].join(" ").toLowerCase().includes(k);
     const items = (l.items||[]).map((m,i)=>({...m,no:i+1})).filter(m=>{
       if(activeTag && !(m.tags||[]).includes(activeTag)) return false;
-      if(k && !liveHit && ![m.topic,m.text,m.after,...(m.tags||[])].join(" ").toLowerCase().includes(k)) return false;
+      if(k && !liveHit && ![m.topic,m.text,m.after,...(m.tags||[]),...(m.lines||[]).map(x=>x.s)].join(" ").toLowerCase().includes(k)) return false;
       return true;
     });
     if(!items.length) return "";
@@ -176,12 +186,20 @@ function render(){
           <span class="no">MC ${m.no}</span>
           ${m.after?`<span>${hl(m.after,kw)}</span>`:""}
           ${m.time?(l.video
-            ?`<a class="ts" href="https://youtu.be/${esc(l.video)}?t=${secs(m.time)}" target="_blank" rel="noopener">▶ ${esc(m.time)}</a>`
-            :`<span class="ts" style="color:var(--ink-sub);border-color:var(--line)">${esc(m.time)}</span>`):""}
+            ?`<a class="ts" href="${yt(l.video,m.time)}" target="_blank" rel="noopener">▶ ${esc(m.time)}${m.end?" – "+esc(m.end):""}</a>`
+            :`<span class="ts" style="color:var(--ink-sub);border-color:var(--line)">${esc(m.time)}${m.end?" – "+esc(m.end):""}</span>`):""}
         </div>
         <div>
           ${m.topic?`<div class="topic">${hl(m.topic,kw)}</div>`:""}
           ${m.text?`<div class="text">${hl(m.text,kw)}</div>`:""}
+          ${!m.topic&&!m.text?`<div class="topic" style="color:var(--ink-sub)">MC ${m.no}</div>`:""}
+          ${(m.lines||[]).length?`
+          <details class="tr" ${k && m.lines.some(x=>x.s.toLowerCase().includes(k))?"open":""}>
+            <summary>文字起こし(${m.lines.length}行)</summary>
+            <ol>${m.lines.map(x=>`<li>${x.t
+              ?(l.video?`<a class="lt" href="${yt(l.video,x.t)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:`<span class="lt">${esc(x.t)}</span>`)
+              :`<span></span>`}<span>${hl(x.s,kw)}</span></li>`).join("")}</ol>
+          </details>`:""}
           ${(m.tags||[]).length?`<div class="tags">${m.tags.map(t=>`<span class="tag" data-tag="${esc(t)}">#${hl(t,kw)}</span>`).join("")}</div>`:""}
         </div>
       </div>`).join("")}
