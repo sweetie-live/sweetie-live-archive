@@ -229,7 +229,7 @@ function rawItems(){
   });
 }
 function readItems(){
-  return rawItems().filter(m=>m.topic||m.text||m.lines.length).map(m=>{
+  return rawItems().filter(m=>m.topic||m.text||m.lines.length||m.time).map(m=>{
     if(!m.time && m.lines.length && m.lines[0].t) m.time=m.lines[0].t;
     return m;
   });
@@ -311,7 +311,7 @@ function serializeAll(){
 function buildOutput(){
   if(!$("title").value.trim()){ $("msg").textContent="ライブタイトルが未入力"; return null; }
   const items=readItems();
-  if(!items.length){ $("msg").textContent="MCが1つも入力されていない(話題・内容・文字起こしのどれかが必要)"; return null; }
+  if(!items.length){ $("msg").textContent="MCが1つも入力されていない(開始・話題・内容・文字起こしのどれかが必要)"; return null; }
   $("msg").textContent="";
   const l={
     date:$("date").value, title:$("title").value.trim(), venue:$("venue").value.trim(),
