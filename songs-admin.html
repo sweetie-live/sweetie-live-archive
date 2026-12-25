@@ -151,7 +151,7 @@ $("entry").addEventListener("change", ()=>{
   $("release").value=s.release||"";
   $("length").value=s.length||"";
   $("key").value=s.key||"";
-  $("capo").value=(s.capo===0||s.capo)?s.capo:"";
+  $("capo").value=(s.capo>=0)?s.capo:"";
   $("spotify").value=s.spotify||"";
   $("youtube").value=s.youtube||"";
   $("note").value=s.note||"";

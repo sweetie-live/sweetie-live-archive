@@ -137,7 +137,7 @@ let sortKey = "release", sortDir = -1; /* 初期:リリース新しい順 */
 [...new Set(SONGS.map(s=>s.key).filter(Boolean))].sort().forEach(k=>{
   keySel.insertAdjacentHTML("beforeend",`<option>${k}</option>`);
 });
-[...new Set(SONGS.map(s=>s.capo))].sort((a,b)=>a-b).forEach(c=>{
+[...new Set(SONGS.map(s=>s.capo).filter(c=>c>=0))].sort((a,b)=>a-b).forEach(c=>{
   capoSel.insertAdjacentHTML("beforeend",`<option value="${c}">カポ ${c}</option>`);
 });
 
@@ -210,6 +210,9 @@ document.querySelectorAll("thead th[data-sort]").forEach(th=>{
 q.addEventListener("input",render);
 keySel.addEventListener("change",render);
 capoSel.addEventListener("change",render);
+/* songs.html?q=曲名 で直接開いた場合、その曲で初期検索 */
+const initQ = new URLSearchParams(location.search).get("q");
+if(initQ) q.value = initQ;
 render();
 </script>
 </body>

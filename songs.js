@@ -11,5 +11,47 @@ const SONGS = [
     capo: 1,
     spotify: "https://open.spotify.com/track/6WMVIikBnydhry84ByUmKe?si=I7wL8o7RStCNNquvsrRf6Q&utm_source=copy-link",
     youtube: "https://m.youtube.com/watch?v=FeqSDGkq60Y"
+  },
+  {
+    title: "スジャータ",
+    release: "",
+    length: "",
+    key: "",
+    capo: -1
+  },
+  {
+    title: "恋バナ",
+    release: "",
+    length: "",
+    key: "",
+    capo: -1
+  },
+  {
+    title: "スピリチュアルにおねがい",
+    release: "",
+    length: "",
+    key: "",
+    capo: -1
+  },
+  {
+    title: "なみだなみだだよ",
+    release: "",
+    length: "",
+    key: "",
+    capo: -1
+  },
+  {
+    title: "だからずっとドキドキワクワク",
+    release: "",
+    length: "",
+    key: "",
+    capo: -1
+  },
+  {
+    title: "眠れない夜ばっか",
+    release: "",
+    length: "",
+    key: "",
+    capo: -1
   }
 ];
