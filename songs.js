@@ -53,5 +53,29 @@ const SONGS = [
     length: "",
     key: "",
     capo: -1
+  },
+  {
+    title: "ミックスソフトクリーム",
+    release: "",
+    length: "",
+    key: "",
+    capo: -1,
+    note: "提供曲"
+  },
+  {
+    title: "クソ冬",
+    release: "",
+    length: "",
+    key: "",
+    capo: -1,
+    note: "未リリース。ライブで1回だけ演奏"
+  },
+  {
+    title: "せぴあがふえてく",
+    release: "",
+    length: "",
+    key: "",
+    capo: -1,
+    note: "バンド「気づいたら劇団」の頃に作った曲。個人活動で演奏"
   }
 ];
