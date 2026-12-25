@@ -56,7 +56,7 @@ const SONGS = [
   },
   {
     title: "ミックスソフトクリーム",
-    release: "",
+    release: "2026-02-21",
     length: "",
     key: "",
     capo: -1,
