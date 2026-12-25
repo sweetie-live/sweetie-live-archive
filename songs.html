@@ -34,7 +34,7 @@ header h1 span{color:var(--amber)}
 .nav a:hover{color:var(--amber)}
 .nav a.active{color:var(--amber);border-color:var(--amber-dim)}
 
-.controls{max-width:900px;margin:0 auto;padding:0 24px 8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.controls{max-width:1000px;margin:0 auto;padding:0 24px 8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .controls input,.controls select{
   background:var(--bg-raise);border:1px solid var(--line);color:var(--ink);
   font-family:var(--body);font-size:.9rem;padding:10px 14px;border-radius:4px;
@@ -44,7 +44,7 @@ header h1 span{color:var(--amber)}
 .controls input::placeholder{color:var(--ink-sub)}
 #count{color:var(--ink-sub);font-size:.8rem;margin-left:auto;letter-spacing:.05em}
 
-main{max-width:900px;margin:0 auto;padding:20px 24px 60px}
+main{max-width:1000px;margin:0 auto;padding:20px 24px 60px}
 table{width:100%;border-collapse:collapse}
 thead th{
   font-family:var(--disp);font-size:.72rem;letter-spacing:.15em;color:var(--ink-sub);
@@ -66,6 +66,7 @@ td:first-child{min-width:8em}
 .rel{font-family:var(--disp);color:var(--ink-sub);font-size:.85rem;white-space:nowrap}
 .live-link{color:var(--amber);text-decoration:none;font-size:.78rem;white-space:nowrap}
 .live-link:hover{text-decoration:underline}
+.t-note.pub{font-family:var(--body);font-size:.72rem;white-space:normal;min-width:7em}
 .links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ext{display:inline-flex;align-items:center;gap:4px;font-size:.74rem;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
 .ext svg{width:13px;height:13px}
@@ -78,7 +79,7 @@ footer{text-align:center;color:var(--ink-sub);font-size:.75rem;padding:32px;lett
 
 @media (max-width:600px){
   main{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  table{min-width:560px}
+  table{min-width:720px}
   tbody td{padding:12px 8px;font-size:.86rem}
   thead th{padding:8px}
   .links{flex-wrap:nowrap}
@@ -109,6 +110,7 @@ footer{text-align:center;color:var(--ink-sub);font-size:.75rem;padding:32px;lett
     <thead>
       <tr>
         <th data-sort="title">曲名 <span class="arw"></span></th>
+        <th data-sort="published">公開日 <span class="arw"></span></th>
         <th data-sort="release">RELEASE <span class="arw"></span></th>
         <th data-sort="length">TIME <span class="arw"></span></th>
         <th data-sort="key">KEY <span class="arw"></span></th>
@@ -185,6 +187,7 @@ function render(){
         <span class="t-title">${hl(s.title,kw)}</span>
         ${s.note?`<span class="t-note">${esc(s.note)}</span>`:""}
       </td>
+      <td class="rel">${s.published?esc(s.published.replace(/-/g,".")):"—"}${s.pubtype?`<span class="t-note pub">${esc(s.pubtype)}</span>`:""}</td>
       <td class="rel">${s.release?esc(s.release.replace(/-/g,".")):"—"}</td>
       <td class="num">${s.length?esc(s.length):"—"}</td>
       <td>${s.key?`<span class="chip key">${esc(s.key)}</span>`:"—"}</td>
@@ -192,7 +195,7 @@ function render(){
       <td>
         <div class="links">
           ${s.spotify?`<a class="ext sp" href="${esc(s.spotify)}" target="_blank" rel="noopener" title="Spotify"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.5 17.3c-.2.3-.6.4-.9.2-2.5-1.5-5.6-1.9-9.3-1-.4.1-.7-.1-.8-.5s.1-.7.5-.8c4-.9 7.5-.5 10.3 1.2.3.2.4.6.2.9zm1.5-3.3c-.3.4-.7.5-1.1.3-2.9-1.8-7.3-2.3-10.7-1.3-.4.1-.9-.1-1-.6s.1-.9.6-1c3.9-1.2 8.7-.6 12 1.5.4.2.5.7.2 1.1zm.1-3.4C15.2 5.3 8.7 5.1 5.1 6.2c-.5.2-1.1-.1-1.3-.7s.1-1.1.7-1.3c4.2-1.3 11.4-1 15.9 1.6.5.3.7 1 .4 1.5-.3.4-.9.6-1.4.3z"/></svg>Spotify</a>`:""}
-          ${s.youtube?`<a class="ext yt" href="${esc(s.youtube)}" target="_blank" rel="noopener" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg>MV</a>`:""}
+          ${s.youtube?`<a class="ext yt" href="${esc(s.youtube)}" target="_blank" rel="noopener" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg>YouTube</a>`:""}
           <a class="live-link" href="index.html?q=${encodeURIComponent(s.title)}">ライブ ›</a>
         </div>
       </td>
@@ -203,7 +206,7 @@ document.querySelectorAll("thead th[data-sort]").forEach(th=>{
   th.addEventListener("click",()=>{
     const k=th.dataset.sort;
     if(sortKey===k){ sortDir*=-1; }
-    else { sortKey=k; sortDir=(k==="release")?-1:1; }
+    else { sortKey=k; sortDir=(k==="release"||k==="published")?-1:1; }
     render();
   });
 });

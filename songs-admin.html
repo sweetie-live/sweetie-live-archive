@@ -57,8 +57,21 @@ pre{
 <label for="title">曲名</label>
 <input id="title" placeholder="曲名">
 
-<label for="release">リリース日</label>
-<input id="release" type="date">
+<div class="row">
+  <div>
+    <label for="published">公開日</label>
+    <input id="published" type="date">
+  </div>
+  <div>
+    <label for="release">リリース日</label>
+    <input id="release" type="date">
+  </div>
+</div>
+<p class="hint">公開日はXの動画やライブで初めて世に出した日。リリース日はSpotifyなどの配信開始日。未配信なら空欄</p>
+
+<label for="pubtype">公開の形(任意)</label>
+<input id="pubtype" list="pubtypes" placeholder="ライブ初披露">
+<datalist id="pubtypes"><option value="ライブ初披露"><option value="X動画"><option value="YouTube"><option value="音源"></datalist>
 
 <div class="row">
   <div>
@@ -144,10 +157,12 @@ DATA.forEach((s,i)=>{
 });
 $("entry").addEventListener("change", ()=>{
   const i=+$("entry").value;
-  const keys=["title","release","length","key","capo","spotify","youtube","note"];
+  const keys=["title","published","pubtype","release","length","key","capo","spotify","youtube","note"];
   if(i<0){ keys.forEach(k=>$(k).value=""); return; }
   const s=DATA[i];
   $("title").value=s.title||"";
+  $("published").value=s.published||"";
+  $("pubtype").value=s.pubtype||"";
   $("release").value=s.release||"";
   $("length").value=s.length||"";
   $("key").value=s.key||"";
@@ -162,6 +177,8 @@ function j(s){ return JSON.stringify(s); }
 function entryToText(s){
   const fields=[
     `    title: ${j(s.title)}`,
+    `    published: ${j(s.published||"")}`,
+    `    pubtype: ${j(s.pubtype||"")}`,
     `    release: ${j(s.release)}`,
     `    length: ${j(s.length)}`,
     `    key: ${j(s.key)}`,
@@ -175,7 +192,8 @@ function entryToText(s){
 
 const HEADER = `/* ============================================================
    楽曲データ:songs-admin.html で生成して丸ごと置き換える
-   title / release / length / key / capo / spotify / youtube / note
+   title / published(公開日) / pubtype(公開の形) / release(配信日) / length / key / capo
+   / spotify / youtube / note
    ============================================================ */`;
 
 function buildOutput(){
@@ -184,6 +202,8 @@ function buildOutput(){
   const capoRaw=$("capo").value.trim();
   const s={
     title:$("title").value.trim(),
+    published:$("published").value,
+    pubtype:$("pubtype").value.trim(),
     release:$("release").value,
     length:$("length").value.trim(),
     key:$("key").value.trim(),
