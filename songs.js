@@ -42,7 +42,7 @@ const SONGS = [
   },
   {
     title: "だからずっとドキドキワクワク",
-    release: "",
+    release: "2026-04-15",
     length: "",
     key: "",
     capo: -1
