@@ -51,8 +51,8 @@ const SONGS = [
   },
   {
     title: "恋バナ",
-    published: "2026-06-04",
-    pubtype: "ライブ初披露",
+    published: "2026-05-04",
+    pubtype: "YouTube(弾き語り)",
     release: "",
     length: "",
     key: "",
