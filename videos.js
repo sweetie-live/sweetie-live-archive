@@ -14,16 +14,6 @@ const VIDEOS = [
     flyer: "flyers/2026-12-27.jpeg"
   },
   {
-    id: "IZweGvieaIY",
-    date: "2026-12-27",
-    title: "QLIP大感謝祭",
-    tour: "",
-    venue: "ODYSSEY",
-    setlist: ["スジャータ", "呪いのようなラブソング", "恋バナ", "眠れない夜ばっか", "いい夢みてね"],
-    tweet: "https://x.com/weareqlip/status/2107033064874344466?s=46",
-    flyer: "https://github.com/sweetie-live/sweetie-live-archive/blob/main/flyers/2026-12-27.jpeg"
-  },
-  {
     id: "hNRQLZyJ_VI",
     date: "2026-12-19",
     title: "うめしばクロス　クリスマスマーケット",
