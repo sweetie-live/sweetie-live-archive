@@ -22,7 +22,7 @@
   flyers/            告知画像フォルダ
 
 ■ 公開URL
-  https://eitoxuxuxun50.github.io/sweetie-live-archive/
+  https://sweetie-live.github.io/sweetie-live-archive/
 
 ■ 入力フォーム(パスワード制)
   /admin.html         ライブ映像
